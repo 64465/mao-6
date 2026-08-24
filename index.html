@@ -1,0 +1,687 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人简历 · 铁道桥梁隧道工程技术</title>
+  <style>
+    /* ----- reset & base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f6f9fc;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 0 20px 60px;
+      transition: background 0.2s, color 0.2s;
+    }
+    body.dark {
+      background: #0b1120;
+      color: #e2e8f0;
+    }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 36px;
+      padding: 24px 30px 30px;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    body.dark .container {
+      background: rgba(18, 30, 51, 0.85);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
+    }
+    /* ----- nav ----- */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 22px;
+    }
+    body.dark nav { border-bottom-color: #2d3a52; }
+    .nav-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-name { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.3px; background: linear-gradient(135deg, #1e4b8a, #2563eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-links { display: flex; gap: 12px 18px; flex-wrap: wrap; font-size: 0.9rem; }
+    .nav-links a { color: #475569; font-weight: 500; transition: 0.15s; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #2563eb; border-bottom-color: #2563eb; text-decoration: none; }
+    body.dark .nav-links a { color: #b9c7e0; }
+    body.dark .nav-links a:hover { color: #6d9cff; border-bottom-color: #6d9cff; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .nav-actions button {
+      background: #eef2f6; border: none; padding: 6px 12px; border-radius: 30px;
+      font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: 0.15s;
+      color: #1e293b; display: inline-flex; align-items: center; gap: 4px;
+    }
+    body.dark .nav-actions button {
+      background: #2d3a52; color: #e2e8f0;
+    }
+    .nav-actions button:hover { background: #d9e2ef; transform: scale(0.96); }
+    body.dark .nav-actions button:hover { background: #3d4d6b; }
+
+    /* ----- hero ----- */
+    .hero {
+      display: flex; flex-wrap: wrap; gap: 20px 30px;
+      padding: 12px 0 20px;
+    }
+    /* 头像 */
+    .hero-avatar {
+      flex: 0 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .avatar-wrapper {
+      width: 120px; height: 120px; border-radius: 50%; overflow: hidden;
+      border: 4px solid #2563eb; background: #eef2f6;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.2s; position: relative;
+      box-shadow: 0 8px 24px rgba(37,99,235,0.15);
+    }
+    body.dark .avatar-wrapper {
+      border-color: #4b7bec; background: #26344b;
+      box-shadow: 0 8px 24px rgba(37,99,235,0.3);
+    }
+    .avatar-wrapper:hover { transform: scale(1.04); }
+    .avatar-wrapper img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .avatar-placeholder {
+      font-size: 2.5rem; color: #94a3b8; pointer-events: none;
+    }
+    body.dark .avatar-placeholder { color: #6b7c93; }
+    .avatar-upload-hint {
+      font-size: 0.7rem; color: #64748b; text-align: center;
+    }
+    body.dark .avatar-upload-hint { color: #8ba0be; }
+    .avatar-actions { display: flex; gap: 6px; }
+    .avatar-actions button {
+      background: #eef2f6; border: none; padding: 4px 10px; border-radius: 20px;
+      font-size: 0.7rem; cursor: pointer; transition: 0.15s; color: #475569;
+    }
+    body.dark .avatar-actions button { background: #2d3a52; color: #cbd5e1; }
+    .avatar-actions button:hover { background: #d9e2ef; }
+    body.dark .avatar-actions button:hover { background: #3d4d6b; }
+    .hero-text { flex: 2; min-width: 240px; }
+    .hero-text h2 { font-size: 2.1rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero-text .tagline { font-size: 1rem; color: #475569; margin-bottom: 12px; }
+    body.dark .hero-text .tagline { color: #b0c4de; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+    .badge {
+      background: #e6edf8; padding: 4px 14px; border-radius: 40px; font-size: 0.8rem;
+      font-weight: 500; color: #1e293b;
+    }
+    body.dark .badge { background: #26344b; color: #d3def0; }
+    .hero-contact { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 0.9rem; }
+    .hero-contact .copy-btn { background: none; border: 1px solid #cbd5e1; padding: 2px 10px; border-radius: 30px; cursor: pointer; font-size: 0.75rem; }
+    body.dark .hero-contact .copy-btn { border-color: #3d506e; color: #cbd5e1; }
+    .hero-stats { flex: 1; min-width: 160px; display: flex; flex-wrap: wrap; gap: 14px 20px; background: #f1f6fd; padding: 16px 20px; border-radius: 28px; align-items: center; }
+    body.dark .hero-stats { background: #1a2840; }
+    .stat-item { text-align: center; }
+    .stat-item .num { font-size: 1.8rem; font-weight: 700; color: #2563eb; }
+    body.dark .stat-item .num { color: #6d9cff; }
+    .stat-item .label { font-size: 0.7rem; text-transform: uppercase; opacity: 0.7; }
+
+    /* ----- section common ----- */
+    .section { margin: 32px 0 20px; }
+    .section-title {
+      font-size: 1.3rem; font-weight: 600; letter-spacing: -0.3px;
+      border-left: 5px solid #2563eb; padding-left: 14px; margin-bottom: 18px;
+    }
+
+    /* ----- tabs (纯CSS方案) ----- */
+    .tabs-wrap { margin: 10px 0 16px; }
+    /* 隐藏radio按钮 */
+    .tab-radio { display: none; }
+    .tab-list {
+      display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid #dce3ec; padding-bottom: 6px;
+    }
+    body.dark .tab-list { border-bottom-color: #2d3a52; }
+    .tab-btn {
+      background: transparent; border: none; padding: 8px 18px; border-radius: 40px 40px 0 0;
+      font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: 0.15s;
+      color: #475569; white-space: nowrap;
+      display: inline-block; line-height: 1.4; text-align: center;
+    }
+    body.dark .tab-btn { color: #b0c4de; }
+    .tab-btn:hover { background: #e9eef5; }
+    body.dark .tab-btn:hover { background: #26344b; }
+    .tab-panel { display: none; padding-top: 16px; animation: fadeUp 0.2s ease; }
+    
+    /* 纯CSS: 通过radio:checked控制显示 */
+    #tab1:checked ~ .tab-panels .proj1,
+    #tab2:checked ~ .tab-panels .proj2,
+    #tab3:checked ~ .tab-panels .proj3,
+    #tab4:checked ~ .tab-panels .proj4,
+    #tab5:checked ~ .tab-panels .proj5 { display: block; }
+    
+    /* 激活态样式 */
+    #tab1:checked ~ .tab-list .tab-btn[for="tab1"],
+    #tab2:checked ~ .tab-list .tab-btn[for="tab2"],
+    #tab3:checked ~ .tab-list .tab-btn[for="tab3"],
+    #tab4:checked ~ .tab-list .tab-btn[for="tab4"],
+    #tab5:checked ~ .tab-list .tab-btn[for="tab5"] {
+      background: #2563eb; color: white; box-shadow: 0 4px 8px -4px rgba(37,99,235,0.3);
+    }
+    body.dark #tab1:checked ~ .tab-list .tab-btn[for="tab1"],
+    body.dark #tab2:checked ~ .tab-list .tab-btn[for="tab2"],
+    body.dark #tab3:checked ~ .tab-list .tab-btn[for="tab3"],
+    body.dark #tab4:checked ~ .tab-list .tab-btn[for="tab4"],
+    body.dark #tab5:checked ~ .tab-list .tab-btn[for="tab5"] { background: #1d4ed8; }
+    
+    @keyframes fadeUp { 0% { opacity: 0.6; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+
+    /* cards */
+    .card {
+      background: white; border-radius: 20px; padding: 16px 20px; margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: 0.2s;
+      border: 1px solid #eef3f9;
+    }
+    body.dark .card { background: #162237; border-color: #2a3a54; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08); }
+    body.dark .card:hover { box-shadow: 0 12px 24px -12px rgba(0,0,0,0.5); }
+    .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .card-header h4 { font-weight: 600; font-size: 1.05rem; }
+    .card-header .sub { font-weight: 500; color: #475569; font-size: 0.85rem; }
+    body.dark .card-header .sub { color: #a0b8d4; }
+    .card-header .date { font-size: 0.75rem; color: #64748b; }
+    body.dark .card-header .date { color: #8ba0be; }
+    .card ul { list-style: none; padding-left: 0; margin: 8px 0 0; }
+    .card ul li { padding-left: 20px; position: relative; margin-bottom: 6px; font-size: 0.92rem; }
+    .card ul li::before { content: "▹"; position: absolute; left: 0; color: #2563eb; }
+    body.dark .card ul li::before { color: #6d9cff; }
+    .tech-tag { display: inline-block; background: #eef2f6; padding: 0 12px; border-radius: 30px; font-size: 0.7rem; font-weight: 500; margin-right: 4px; }
+    body.dark .tech-tag { background: #2a3a54; color: #cbd5e1; }
+
+    /* 项目截图 */
+    .project-screenshot {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      transition: 0.2s;
+      position: relative;
+    }
+    body.dark .project-screenshot { border-color: #2d3a52; }
+    .project-screenshot:hover { transform: scale(1.01); box-shadow: 0 8px 24px -8px rgba(37,99,235,0.2); }
+    .project-screenshot img {
+      width: 100%;
+      display: block;
+      border-radius: 13px;
+    }
+    .project-screenshot .shot-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+      color: white; padding: 20px 14px 10px;
+      font-size: 0.8rem; opacity: 0; transition: 0.2s;
+    }
+    .project-screenshot:hover .shot-label { opacity: 1; }
+
+    /* skill matrix */
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 14px; }
+    .skill-item { background: #f8fafc; padding: 8px 16px 12px; border-radius: 16px; border-left: 3px solid #2563eb; }
+    body.dark .skill-item { background: #1a2840; border-left-color: #4b7bec; }
+    .skill-item .name { font-weight: 500; display: flex; justify-content: space-between; }
+    .skill-item .bar { height: 5px; background: #dce3ec; border-radius: 10px; margin-top: 6px; overflow: hidden; }
+    .skill-item .bar .fill { height: 100%; background: linear-gradient(90deg, #2563eb, #7c9eff); border-radius: 10px; width: 0%; }
+    body.dark .skill-item .bar { background: #2d3a52; }
+
+    /* 特长卡片 */
+    .strength-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 14px; }
+    .strength-card {
+      background: white; border-radius: 18px; padding: 16px 18px;
+      border: 1px solid #eef3f9; box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: 0.2s;
+    }
+    body.dark .strength-card { background: #162237; border-color: #2a3a54; }
+    .strength-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1); }
+    .strength-card .icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .strength-card h5 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .strength-card p { font-size: 0.85rem; color: #475569; }
+    body.dark .strength-card p { color: #a0b8d4; }
+
+    /* lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9999; cursor: zoom-out; padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 30px; color: white; font-size: 2rem;
+      cursor: pointer; background: rgba(0,0,0,0.5); border: none;
+      width: 50px; height: 50px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+    }
+
+    /* footer */
+    .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 0.8rem; color: #64748b; }
+    body.dark .footer { border-top-color: #2d3a52; color: #8ba0be; }
+
+    /* back to top */
+    #backTop {
+      position: fixed; bottom: 30px; right: 30px; background: #2563eb; color: white; border: none;
+      border-radius: 40px; padding: 10px 18px; font-weight: 500; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37,99,235,0.3); transition: 0.2s; opacity: 0; pointer-events: none;
+    }
+    #backTop.visible { opacity: 1; pointer-events: auto; }
+    #backTop:hover { transform: scale(1.04); }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      .container { padding: 16px; }
+      .hero { flex-direction: column; }
+      .hero-stats { justify-content: space-around; }
+      .nav-left { width: 100%; }
+      .nav-actions { width: 100%; justify-content: flex-start; margin-top: 6px; }
+      /* 移动端标签栏优化 */
+      .tab-list { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .tab-btn { 
+        flex-shrink: 0; 
+        -webkit-tap-highlight-color: transparent; 
+        touch-action: manipulation;
+        min-height: 44px;
+      }
+      .tab-btn:active { transform: scale(0.97); }
+      /* 移动端截图容器优化 */
+      .project-screenshot { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    }
+    /* 全局移动端触控优化 */
+    .tab-btn, .project-screenshot img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    /* dark print fix */
+    body.dark .container { background: white !important; color: #1e293b !important; }
+    body.dark .card { background: white !important; border-color: #ddd !important; }
+    body.dark .badge { background: #e6edf8 !important; color: #1e293b !important; }
+    body.dark .skill-item { background: #f8fafc !important; border-left-color: #2563eb !important; }
+    body.dark .strength-card { background: white !important; border-color: #ddd !important; }
+    body.dark .nav-links a { color: #2563eb !important; }
+    body.dark .stat-item .num { color: #2563eb !important; }
+    
+    @media print {
+      body { background: white; padding: 0.2in; }
+      .container { box-shadow: none; backdrop-filter: none; background: white; }
+      .nav-actions button { display: none; }
+      #backTop { display: none; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      /* 打印时显示所有面板 */
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      .tab-btn, .tab-list { display: none; }
+      .hero-stats { background: #f1f6fd; }
+      .project-screenshot { break-inside: avoid; }
+      .lightbox { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="app">
+  <nav>
+    <div class="nav-left">
+      <span class="nav-name">毛瑞哲</span>
+      <div class="nav-links">
+        <a href="#hero">简介</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">项目</a>
+        <a href="#edu">教育</a>
+        <a href="#strengths">特长</a>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle">🌓 深色</button>
+      <button id="printBtn">🖨️ 打印</button>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section id="hero" class="hero">
+    <div class="hero-avatar">
+      <div class="avatar-wrapper" id="avatarWrapper" title="点击上传照片">
+        <span class="avatar-placeholder" id="avatarPlaceholder">📷</span>
+        <img id="avatarImg" alt="个人照片" style="display:none;">
+        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+      </div>
+      <div class="avatar-upload-hint">点击上传照片</div>
+      <div class="avatar-actions" id="avatarActions" style="display:none;">
+        <button id="changeAvatarBtn">更换</button>
+        <button id="removeAvatarBtn">移除</button>
+      </div>
+    </div>
+    <div class="hero-text">
+      <h2>毛瑞哲 · 铁道桥梁隧道工程技术</h2>
+      <div class="tagline">广州铁路职业技术学院 · 善用 AI 工具解决技术问题</div>
+      <div class="hero-badges">
+        <span class="badge">PPT 制作</span>
+        <span class="badge">办公协作</span>
+        <span class="badge">Python 基础</span>
+        <span class="badge">AI 辅助编程</span>
+        <span class="badge">前端小游戏</span>
+      </div>
+      <div class="hero-contact">
+        <span>📞 13020835505</span>
+        <span>📧 <span id="emailDisplay">【待补】</span> <button class="copy-btn" id="copyEmail">复制</button></span>
+        <span>🐙 <a href="#" id="githubLink">GitHub【待补】</a></span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="num">5+</div><div class="label">游戏项目</div></div>
+      <div class="stat-item"><div class="num">HTML5</div><div class="label">前端栈</div></div>
+      <div class="stat-item"><div class="num">AI</div><div class="label">辅助编程</div></div>
+    </div>
+  </section>
+
+  <!-- 技能矩阵 -->
+  <section id="skills" class="section">
+    <div class="section-title">📊 技能矩阵</div>
+    <div class="skill-grid" id="skillGrid"></div>
+  </section>
+
+  <!-- 项目经历 -->
+  <section id="projects" class="section">
+    <div class="section-title">🧪 项目经历</div>
+    <div class="tabs-wrap">
+      <!-- 隐藏的radio按钮，默认第一个选中 -->
+      <input type="radio" id="tab1" name="projectTab" class="tab-radio" checked>
+      <input type="radio" id="tab2" name="projectTab" class="tab-radio">
+      <input type="radio" id="tab3" name="projectTab" class="tab-radio">
+      <input type="radio" id="tab4" name="projectTab" class="tab-radio">
+      <input type="radio" id="tab5" name="projectTab" class="tab-radio">
+      
+      <div class="tab-list" role="tablist">
+        <label for="tab1" class="tab-btn">飞机大战</label>
+        <label for="tab2" class="tab-btn">坦克大战</label>
+        <label for="tab3" class="tab-btn">激光剑扫描器</label>
+        <label for="tab4" class="tab-btn">粒子星云核心</label>
+        <label for="tab5" class="tab-btn">AXIS: 天罚</label>
+      </div>
+      
+      <div class="tab-panels">
+        <div class="tab-panel proj1">
+          <div class="card"><div class="card-header"><h4>飞机大战网页游戏</h4><span class="sub">独立开发</span><span class="date">个人项目</span></div>
+            <ul><li>基于 <strong>HTML5 Canvas</strong> 实现的网页版飞机大战，玩家操控战机躲避敌机与子弹并完成射击击落。</li>
+            <li>覆盖游戏主循环、碰撞检测、得分系统、敌机生成与难度递增等核心玩法逻辑。</li>
+            <li>在开发过程中反复调试，借助 <strong>官方文档与社区</strong> 解决了帧率抖动、碰撞穿透等技术难点。</li>
+            <li>项目锻炼了原生 JavaScript 与 Canvas 绘图能力，并积累了完整游戏闭环的开发经验。</li></ul>
+            <div><span class="tech-tag">HTML5 Canvas</span><span class="tech-tag">JavaScript</span><span class="tech-tag">游戏开发</span></div>
+          </div>
+        </div>
+        <div class="tab-panel proj2">
+          <div class="card"><div class="card-header"><h4>坦克大战</h4><span class="sub">尝试开发</span><span class="date">个人项目</span></div>
+            <ul><li>参考经典坦克大战玩法进行复刻尝试，实现坦克移动、转向、射击与墙体阻挡等基础机制。</li>
+            <li>在飞机大战经验基础上进一步练习 <strong>地图绘制、物体状态管理</strong> 与事件驱动编程。</li>
+            <li>遇到报错不轻易放弃，通过查阅文档逐步排障，完成可玩原型。</li></ul>
+            <div><span class="tech-tag">HTML5 Canvas</span><span class="tech-tag">JavaScript</span><span class="tech-tag">状态管理</span></div>
+          </div>
+        </div>
+        <div class="tab-panel proj3">
+        <div class="card"><div class="card-header"><h4>激光剑扫描器 · SCANNER IDLE</h4><span class="sub">独立开发</span><span class="date">个人项目</span></div>
+          <ul><li>基于 <strong>摄像头手势识别</strong> 的星球大战风格互动游戏，挥动手掌即可控制扫描器探测目标。</li>
+          <li>实现目标球体随机生成、扫描器旋转扫描、击中特效与连击系统等核心玩法。</li>
+          <li>通过 MediaPipe 实时识别手掌位置与握拳手势，控制扫描器的开启与关闭。</li></ul>
+          <div><span class="tech-tag">HTML5</span><span class="tech-tag">WebCam</span><span class="tech-tag">Canvas</span><span class="tech-tag">MediaPipe</span></div>
+          <div class="project-screenshot" id="shot3">
+            <img src="images/game-saber.png" alt="激光剑扫描器截图" data-shot="shot3" loading="lazy">
+            <div class="shot-label">📷 点击放大查看</div>
+          </div>
+        </div>
+      </div>
+        <div class="tab-panel proj4">
+        <div class="card"><div class="card-header"><h4>粒子星云核心</h4><span class="sub">独立开发</span><span class="date">个人项目</span></div>
+          <ul><li>使用 <strong>Three.js</strong> 实现的 3D 粒子星云可视化效果，数百个粒子围绕核心旋转。</li>
+          <li>支持 <strong>手势识别</strong> 控制相机视角：旋转手掌控制视角，握拳拉远相机，五指张开靠近。</li>
+          <li>即使摄像头未启用，也可作为绚丽的粒子特效背景独立观赏。</li></ul>
+          <div><span class="tech-tag">Three.js</span><span class="tech-tag">粒子系统</span><span class="tech-tag">WebGL</span><span class="tech-tag">MediaPipe</span></div>
+          <div class="project-screenshot" id="shot4">
+            <img src="images/game-nebula.png" alt="粒子星云核心截图" data-shot="shot4" loading="lazy">
+            <div class="shot-label">📷 点击放大查看</div>
+          </div>
+        </div>
+        </div>
+        <div class="tab-panel proj5">
+        <div class="card"><div class="card-header"><h4>AXIS: 天罚 · Thunder Judgement</h4><span class="sub">独立开发</span><span class="date">个人项目</span></div>
+          <ul><li>赛博朋克风格的 <strong>纵向卷轴射击游戏</strong>，具备完整的开始菜单、无尽模式与设置界面。</li>
+          <li>操作方式：WASD/方向键移动、自动射击、Shift/X 炸弹、长按空格蓄力攻击。</li>
+          <li>霓虹配色 + 未来感字体，营造沉浸式的赛博朋克游戏氛围。</li></ul>
+          <div><span class="tech-tag">STG</span><span class="tech-tag">Canvas</span><span class="tech-tag">游戏开发</span></div>
+          <div class="project-screenshot" id="shot5">
+            <img src="images/game-axis.png" alt="AXIS天罚截图" data-shot="shot5" loading="lazy">
+            <div class="shot-label">📷 点击放大查看</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <img id="lightboxImg" alt="预览">
+  </div>
+
+  <!-- 教育 -->
+  <section id="edu" class="section">
+    <div class="section-title">🎓 教育背景</div>
+    <div class="card"><div class="card-header"><h4>广州铁路职业技术学院</h4><span class="sub">专科</span><span class="date">在读</span></div>
+      <p><strong>专业：</strong>铁道桥梁隧道工程技术 <br>
+      <strong>方向：</strong>铁道工程 / 桥梁隧道施工与维护</p>
+      <ul><li>系统学习铁道桥梁与隧道工程的施工、测量、维护等专业知识。</li>
+      <li>课余自学编程与 AI 工具应用，能够独立编写简单脚本与静态网页。</li>
+      <li>熟练掌握 <strong>Office 办公与协作</strong>，尤其擅长 <strong>PPT 制作</strong>，胜任汇报与展示工作。</li></ul>
+    </div>
+  </section>
+
+  <!-- 个人特长 -->
+  <section id="strengths" class="section">
+    <div class="section-title">💪 个人特长 & 兴趣</div>
+    <div class="strength-grid" id="strengthGrid"></div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 毛瑞哲 · 简历</span>
+    <span>更新: 2026-08-15</span>
+  </footer>
+</div>
+
+<button id="backTop">↑ 顶部</button>
+
+<script>
+  (function(){
+    // ---------- 简历数据 ----------
+    const resume = {
+      name: '毛瑞哲',
+      phone: '13020835505',
+      email: '【待补】',
+      github: '【待补】',
+      skills: [
+        { name: 'PPT 制作', level: 90 },
+        { name: '办公与协作', level: 85 },
+        { name: 'Python 基础语法', level: 65 },
+        { name: 'HTML / 静态页面', level: 70 },
+        { name: 'AI 辅助编程检索', level: 82 },
+        { name: 'Canvas 小游戏开发', level: 68 },
+        { name: '问题排障能力', level: 88 },
+        { name: '文档 / 社区检索', level: 85 },
+      ],
+      strengths: [
+        { icon: '🛠️', title: '动手能力强', desc: '喜欢亲自动手实践，从网页小游戏到效率工具都乐于尝试搭建。' },
+        { icon: '🧗', title: '遇错不放弃', desc: '面对软件报错耐心排查，不轻易放弃，坚持找到根因并修复。' },
+        { icon: '📖', title: '善用文档与社区', desc: '擅长通过官方文档与技术社区检索，快速解锁陌生问题的解决方案。' },
+        { icon: '⚡', title: '热衷效率软件', desc: '热衷各类效率软件与代码，关注能提升工作学习效率的工具与技巧。' },
+        { icon: '📱', title: '关注科技数码前沿', desc: '持续关注科技数码前沿动态，对新技术保持好奇心与学习热情。' },
+        { icon: '🤖', title: 'AI 辅助编程', desc: '熟悉 AI 辅助编程检索，善于借助工具解决跨领域的陌生技术问题。' },
+      ],
+    };
+
+    // 渲染技能
+    const grid = document.getElementById('skillGrid');
+    if (grid) {
+      grid.innerHTML = resume.skills.map(s => `
+        <div class="skill-item">
+          <div class="name"><span>${s.name}</span><span>${s.level}%</span></div>
+          <div class="bar"><div class="fill" style="width:${s.level}%"></div></div>
+        </div>
+      `).join('');
+    }
+
+    // 渲染特长卡片
+    const sGrid = document.getElementById('strengthGrid');
+    if (sGrid) {
+      sGrid.innerHTML = resume.strengths.map(s => `
+        <div class="strength-card">
+          <div class="icon">${s.icon}</div>
+          <h5>${s.title}</h5>
+          <p>${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // 截图点击放大 (lightbox)
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('active');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+    }
+
+    document.querySelectorAll('.project-screenshot img').forEach(img => {
+      const openHandler = function(e) {
+        e.preventDefault();
+        openLightbox(this.src);
+      };
+      img.addEventListener('click', openHandler);
+      img.addEventListener('touchend', openHandler, { passive: false });
+    });
+    lightboxClose?.addEventListener('click', closeLightbox);
+    lightboxClose?.addEventListener('touchend', function(e) { e.preventDefault(); closeLightbox(); }, { passive: false });
+    lightbox?.addEventListener('click', function(e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightbox?.addEventListener('touchend', function(e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 邮箱显示 / 复制
+    const emailSpan = document.getElementById('emailDisplay');
+    if (emailSpan) emailSpan.textContent = resume.email || '【待补】';
+    document.getElementById('copyEmail')?.addEventListener('click', function() {
+      const e = resume.email || '';
+      if (e && e !== '【待补】') {
+        navigator.clipboard?.writeText(e).then(() => alert('邮箱已复制')).catch(() => {});
+      } else alert('邮箱待补，暂无法复制');
+    });
+
+    // github
+    const gh = document.getElementById('githubLink');
+    if (gh) gh.textContent = 'GitHub' + (resume.github && resume.github !== '【待补】' ? '' : '【待补】');
+
+    // ---------- Tabs 已由纯CSS实现,无需JS ----------
+
+    // ---------- 主题切换 ----------
+    const themeBtn = document.getElementById('themeToggle');
+    let dark = false;
+    themeBtn?.addEventListener('click', function() {
+      dark = !dark;
+      document.body.classList.toggle('dark', dark);
+      this.textContent = dark ? '☀️ 浅色' : '🌓 深色';
+    });
+
+    // ---------- 打印 ----------
+    document.getElementById('printBtn')?.addEventListener('click', function() {
+      window.print();
+    });
+
+    // ---------- 返回顶部 ----------
+    const backBtn = document.getElementById('backTop');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 500) backBtn.classList.add('visible');
+      else backBtn.classList.remove('visible');
+    });
+    backBtn?.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ---------- 头像上传 ----------
+    const avatarWrapper = document.getElementById('avatarWrapper');
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarImg = document.getElementById('avatarImg');
+    const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+    const avatarActions = document.getElementById('avatarActions');
+    const changeBtn = document.getElementById('changeAvatarBtn');
+    const removeBtn = document.getElementById('removeAvatarBtn');
+
+    const savedAvatar = localStorage.getItem('resume_avatar');
+    if (savedAvatar) {
+      avatarImg.src = savedAvatar;
+      avatarImg.style.display = 'block';
+      avatarPlaceholder.style.display = 'none';
+      avatarActions.style.display = 'flex';
+    }
+
+    function triggerUpload() { avatarInput.click(); }
+
+    function handleFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        alert('请选择一张图片文件（JPG、PNG、GIF 等）');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64 = e.target.result;
+        avatarImg.src = base64;
+        avatarImg.style.display = 'block';
+        avatarPlaceholder.style.display = 'none';
+        avatarActions.style.display = 'flex';
+        localStorage.setItem('resume_avatar', base64);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    avatarWrapper.addEventListener('click', triggerUpload);
+    avatarInput.addEventListener('change', function(e) {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    });
+    changeBtn.addEventListener('click', function(e) { e.stopPropagation(); triggerUpload(); });
+    removeBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      avatarImg.src = ''; avatarImg.style.display = 'none';
+      avatarPlaceholder.style.display = 'block'; avatarActions.style.display = 'none';
+      localStorage.removeItem('resume_avatar'); avatarInput.value = '';
+    });
+    avatarWrapper.addEventListener('dragover', e => { e.preventDefault(); this.style.borderColor = '#7c9eff'; });
+    avatarWrapper.addEventListener('dragleave', e => { e.preventDefault(); this.style.borderColor = ''; });
+    avatarWrapper.addEventListener('drop', e => {
+      e.preventDefault(); this.style.borderColor = '';
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+
+    // 锚点平滑
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
